@@ -1,0 +1,7 @@
+model,provider,context_window,input_per_1m,output_per_1m
+local-mock,Mock (offline),4096,0,0
+llama3.2:1b (Ollama),Local Ollama,8192,0,0
+gpt-4o-mini (ref),OpenAI,128000,0.15,0.60
+gpt-4o (ref),OpenAI,128000,2.50,10.00
+claude-haiku (ref),Anthropic,200000,1.00,5.00
+gemini-flash (ref),Google,1000000,0.10,0.40

@@ -1,0 +1,43 @@
+case,category,variant,max_tokens,prompt_tokens_est,input_tokens,output_tokens,latency_s,truncated,quality,cost_usd,error,source
+TC1,Definition,concise,64,10,10,64,0.26,True,0.33,3.99e-05,,mock layer
+TC1,Definition,concise,256,10,10,65,0.264,False,0.33,4.05e-05,,mock layer
+TC1,Definition,expanded,64,81,81,64,0.289,True,1.0,5.05e-05,,mock layer
+TC1,Definition,expanded,256,81,81,104,0.449,False,1.0,7.45e-05,,mock layer
+TC1,Definition,compressed,64,53,53,64,0.277,True,1.0,4.64e-05,,mock layer
+TC1,Definition,compressed,256,53,53,87,0.369,False,1.0,6.01e-05,,mock layer
+TC2,Summarisation,concise,64,32,32,64,0.269,True,1.0,4.32e-05,,mock layer
+TC2,Summarisation,concise,256,32,32,80,0.333,False,1.0,5.28e-05,,mock layer
+TC2,Summarisation,expanded,64,113,113,64,0.301,True,1.0,5.53e-05,,mock layer
+TC2,Summarisation,expanded,256,113,113,128,0.558,False,1.0,9.38e-05,,mock layer
+TC2,Summarisation,compressed,64,67,67,64,0.283,True,1.0,4.84e-05,,mock layer
+TC2,Summarisation,compressed,256,67,67,114,0.483,False,1.0,7.84e-05,,mock layer
+TC3,Code,concise,64,14,14,64,0.262,True,1.0,4.05e-05,,mock layer
+TC3,Code,concise,256,14,14,74,0.302,False,1.0,4.65e-05,,mock layer
+TC3,Code,expanded,64,70,70,64,0.284,True,1.0,4.89e-05,,mock layer
+TC3,Code,expanded,256,70,70,104,0.444,False,1.0,7.29e-05,,mock layer
+TC3,Code,compressed,64,43,43,64,0.273,True,1.0,4.48e-05,,mock layer
+TC3,Code,compressed,256,43,43,99,0.413,False,1.0,6.58e-05,,mock layer
+TC4,Classification,concise,64,22,22,64,0.265,True,1.0,4.17e-05,,mock layer
+TC4,Classification,concise,256,22,22,93,0.381,False,1.0,5.91e-05,,mock layer
+TC4,Classification,expanded,64,86,86,64,0.291,True,1.0,5.13e-05,,mock layer
+TC4,Classification,expanded,256,86,86,115,0.495,False,1.0,8.19e-05,,mock layer
+TC4,Classification,compressed,64,71,71,64,0.285,True,1.0,4.9e-05,,mock layer
+TC4,Classification,compressed,256,71,71,105,0.449,False,1.0,7.37e-05,,mock layer
+TC5,Extraction,concise,64,17,17,64,0.263,True,1.0,4.09e-05,,mock layer
+TC5,Extraction,concise,256,17,17,78,0.319,False,1.0,4.94e-05,,mock layer
+TC5,Extraction,expanded,64,77,77,64,0.287,True,1.0,4.99e-05,,mock layer
+TC5,Extraction,expanded,256,77,77,102,0.439,False,1.0,7.27e-05,,mock layer
+TC5,Extraction,compressed,64,55,55,64,0.278,True,1.0,4.66e-05,,mock layer
+TC5,Extraction,compressed,256,55,55,102,0.43,False,1.0,6.94e-05,,mock layer
+TC6,Long-context (stress),concise,64,18,18,64,0.263,True,1.0,4.11e-05,,mock layer
+TC6,Long-context (stress),concise,256,18,18,81,0.331,False,1.0,5.13e-05,,mock layer
+TC6,Long-context (stress),expanded,64,6238,6238,0,0.0,False,0.0,0.0,CONTEXT_OVERFLOW: Input 6238 + max_output 64 = 6302 exceeds context window 4096,blocked before call
+TC6,Long-context (stress),expanded,256,6238,6238,0,0.0,False,0.0,0.0,CONTEXT_OVERFLOW: Input 6238 + max_output 256 = 6494 exceeds context window 4096,blocked before call
+TC6,Long-context (stress),compressed,64,78,78,64,0.287,True,1.0,5.01e-05,,mock layer
+TC6,Long-context (stress),compressed,256,78,78,118,0.503,False,1.0,8.25e-05,,mock layer
+TC7,Long-context (fits),concise,64,18,18,64,0.263,True,0.5,4.11e-05,,mock layer
+TC7,Long-context (fits),concise,256,18,18,75,0.307,False,0.5,4.77e-05,,mock layer
+TC7,Long-context (fits),expanded,64,1317,1317,64,0.783,True,0.5,0.000236,,mock layer
+TC7,Long-context (fits),expanded,256,1317,1317,256,1.551,True,0.5,0.0003511,,mock layer
+TC7,Long-context (fits),compressed,64,73,73,64,0.285,True,0.5,4.94e-05,,mock layer
+TC7,Long-context (fits),compressed,256,73,73,96,0.413,False,0.5,6.85e-05,,mock layer

@@ -1,0 +1,4 @@
+variant,runs,avg_input_tokens,avg_output_tokens,avg_latency_s,avg_quality,truncation_rate,total_cost_usd
+compressed,14,62.8571,83.5,0.3591,0.9286,0.5,0.0008
+concise,14,18.7143,71.0,0.2916,0.8329,0.5,0.0006
+expanded,12,290.6667,99.4167,0.5142,0.9167,0.5833,0.0012

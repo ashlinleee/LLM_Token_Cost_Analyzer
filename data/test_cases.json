@@ -1,0 +1,48 @@
+[
+  {
+    "id": "TC1", "category": "Definition",
+    "concise": "Define a token in LLMs in 2 sentences.",
+    "expanded": "Hello! I would really like you to please explain, in a very detailed and comprehensive manner, what exactly a token is in the context of large language models. Please make sure you explain what a token is in large language models. Could you also basically describe how tokens relate to words? Thank you so much in advance.",
+    "keywords": ["token", "words", "language"]
+  },
+  {
+    "id": "TC2", "category": "Summarisation",
+    "concise": "Summarise in 3 bullets: context window limits how many tokens a model reads plus writes; overflow causes errors or truncation.",
+    "expanded": "Can you please kindly summarise the following text for me? It is important to note that the context window is very important. The context window limits how many tokens a model can read and also write in one request. Basically, if a request overflows the context window, then it actually causes errors or truncation. The context window limits how many tokens a model can read and also write in one request. Please summarise it in bullets if possible.",
+    "keywords": ["context", "window", "tokens", "truncation"]
+  },
+  {
+    "id": "TC3", "category": "Code",
+    "concise": "Write a Python function that counts words in a string.",
+    "expanded": "As an AI language model, I want you to write a Python function. The Python function should really count the number of words in a given string. Make sure that you just write clean code. Please add comments if possible and kindly explain each line in a very detailed way. Thank you.",
+    "keywords": ["python", "function", "words", "string"]
+  },
+  {
+    "id": "TC4", "category": "Classification",
+    "concise": "Classify sentiment (positive/negative): 'The delivery was late and the box was damaged.'",
+    "expanded": "I would like you to please carefully read the following customer review and then basically classify the sentiment of the review as either positive or negative. Here is the review: 'The delivery was late and the box was damaged.' Please just reply with the sentiment and kindly explain your reasoning in a very detailed and comprehensive manner.",
+    "keywords": ["sentiment", "negative", "delivery"]
+  },
+  {
+    "id": "TC5", "category": "Extraction",
+    "concise": "Extract name and city as JSON: 'Priya Sharma moved to Pune in 2021.'",
+    "expanded": "Could you please read the sentence below and extract the person's name and the city they live in, and return the result as JSON? The sentence is: 'Priya Sharma moved to Pune in 2021.' Make sure you return valid JSON. It is important to note that the output should be valid JSON. Thank you so much in advance.",
+    "keywords": ["priya", "pune", "json"]
+  },
+  {
+    "id": "TC6", "category": "Long-context (stress)",
+    "concise": "In one sentence: why can long documents exceed a model's context window?",
+    "expanded": "Please read the full policy document below and answer: why can long documents exceed a model's context window?",
+    "context": "Section: Synthetic policy text. Employees must store records securely, review access quarterly, report incidents within 24 hours, and archive documents after seven years according to the retention schedule.",
+    "repeat": 120,
+    "keywords": ["context", "window", "documents"]
+  },
+  {
+    "id": "TC7", "category": "Long-context (fits)",
+    "concise": "In one sentence: what is the incident reporting deadline in the policy?",
+    "expanded": "Please read the policy document below and tell me what the incident reporting deadline is.",
+    "context": "Section: Synthetic policy text. Employees must store records securely, review access quarterly, report incidents within 24 hours, and archive documents after seven years according to the retention schedule.",
+    "repeat": 25,
+    "keywords": ["incident", "24 hours"]
+  }
+]
