@@ -4,6 +4,7 @@ from analyzer.compress import compress
 from analyzer.experiment import run
 from analyzer.llm import ContextOverflowError, generate
 from analyzer.pricing import context_check, estimate_cost, load_models
+from analyzer import tokenizer
 from analyzer.tokenizer import count_tokens
 
 M = load_models()
@@ -12,6 +13,24 @@ M = load_models()
 def test_token_count_positive():
     assert count_tokens("Hello world") > 0
     assert count_tokens("") == 0
+
+
+def test_gpt4o_uses_compatible_encoding_when_available():
+    if tokenizer.tiktoken is None:
+        pytest.skip("tiktoken is not installed")
+    text = "お誕生日おめでとう"
+    encoding, model_specific = tokenizer._encoding_for_model("gpt-4o-mini (ref)")
+    assert model_specific
+    assert encoding.name == "o200k_base"
+    assert count_tokens(text, "gpt-4o-mini (ref)") == len(encoding.encode(text))
+
+
+def test_unknown_model_is_reported_as_fallback():
+    name = tokenizer.tokenizer_name("claude-haiku (ref)")
+    if tokenizer.tiktoken is None:
+        assert "heuristic" in name
+    else:
+        assert "fallback" in name
 
 
 def test_cost_math():

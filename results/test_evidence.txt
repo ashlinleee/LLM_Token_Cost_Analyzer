@@ -1,1 +1,2 @@
-7 passed in 7.14s
+Command: python -m pytest -q
+Result: 9 passed in 6.93s

@@ -4,7 +4,7 @@ A Streamlit dashboard that counts tokens, checks context-window limits, estimate
 compresses prompts, and runs controlled experiments comparing **concise vs expanded vs compressed**
 prompts across different output limits (latency, quality, truncation, cost).
 
-No paid APIs: the LLM is a free **local Ollama** model (`llama3.2:1b`). A deterministic **mock layer** is used only as a fallback when Ollama isn't running.
+No paid provider API is required: the default live backend is a local Ollama model (`llama3.2:1b`). The sidebar also lets you select a deterministic mock backend for offline use; the app selects it automatically if Ollama is unavailable.
 
 ## Setup
 ```bash
@@ -20,7 +20,7 @@ cp .env.example .env          # optional, only for Ollama settings
 streamlit run app.py          # opens http://localhost:8501
 ```
 The app auto-detects Ollama and selects it by default; if unreachable it warns and falls back to mock.
-Change the model via `OLLAMA_MODEL` in `.env`.
+Change the model or endpoint via `OLLAMA_MODEL` and `OLLAMA_URL` in `.env`. The default endpoint is local; if you configure a remote endpoint, prompts are sent to that host.
 
 Run tests / experiments from the CLI:
 ```bash
@@ -31,7 +31,7 @@ python -m analyzer.experiment     # writes results/experiment_results.csv and su
 ## Project structure
 ```
 app.py                    Streamlit UI (3 tabs: Analyze, Experiments, About)
-analyzer/tokenizer.py     tiktoken cl100k_base (fallback: chars/4)
+analyzer/tokenizer.py     model-aware tiktoken (fallback: cl100k_base or chars/4)
 analyzer/pricing.py       model table, cost estimate, context-window check
 analyzer/llm.py           mock + Ollama backends, latency timing, overflow guard
 analyzer/compress.py      rule-based prompt compression + recommendations
@@ -60,12 +60,22 @@ flowchart LR
 ## Model / config notes
 | Item | Value |
 |---|---|
-| Tokenizer | tiktoken `cl100k_base` (OpenAI GPT-4 family) |
+| Tokenizer | Model-compatible tiktoken encoding when supported (for example, `o200k_base` for GPT-4o); otherwise a labelled `cl100k_base` or chars/4 fallback |
 | Generation backends | Mock layer (deterministic) · Ollama `llama3.2:1b`, temperature 0 |
-| Prompt versions | v1 concise, v1 expanded, v1 compressed (rule-based from expanded) |
+| Prompt variants | Concise and expanded text are stored in `data/test_cases.json`; compressed text is derived from expanded at runtime |
 | Prices | Illustrative, in `data/models.csv` — verify before use |
 | Secrets | None needed; `.env` is git-ignored |
 
+The **Price / context as model** selector controls the dashboard's token, context, and reference-price estimates. The active backend's configured context window is checked again immediately before generation.
+
 ## Labelling
-🟦 Deterministic: tokens, cost, context %, latency, compression, recommendations.
+🟦 Program-computed estimates and measured metrics: token estimates, cost/context calculations, compression, recommendations, and observed latency.
 🟧 Generated (mock/LLM): response text only — not guaranteed correct.
+
+## Final submission artifacts
+- [Final submission PDF](docs/LLM_Token_Cost_Analyzer_Final_Submission.pdf)
+- [Legacy PDF filename](docs/LLM-Token-Cost-Analyzer.pdf) (identical copy of the final submission)
+- [Detailed project report](docs/REPORT.md)
+- [30-run live Ollama evaluation matrix](results/ollama_live_full_matrix.csv)
+- [Dashboard screenshots](docs/screenshots/)
+- [Demonstration recording](docs/demo/llm-token-analyzer-demo.webm)

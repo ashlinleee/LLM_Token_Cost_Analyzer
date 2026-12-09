@@ -1,0 +1,64 @@
+case,category,variant,provider,model,model_digest,max_output_tokens,input_tokens_provider_reported,output_tokens_provider_reported,response_time_s_measured,truncated,keyword_coverage_proxy,local_api_charge_usd,gpt4o_mini_reference_cost_estimate_usd,response
+TC1,Definition,expanded,local Ollama,llama3.2:1b,baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878,64,89,64,1.497,True,0.67,0.0,5.175e-05,"I'd be happy to explain what a token is in the context of large language models in detail.
+
+**What is a Token?**
+
+In the context of large language models, a token is a fundamental building block of text data. It's a basic unit of information that represents a single word, character, or subword"
+TC1,Definition,expanded,local Ollama,llama3.2:1b,baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878,128,89,128,2.526,True,0.67,0.0,9.015e-05,"I'd be happy to explain what a token is in the context of large language models in detail.
+
+**What is a Token?**
+
+In the context of large language models, a token is a fundamental building block of text data. It's a basic unit of information that represents a single word, character, or subword in a sentence. Tokens are the raw material from which more complex representations of text are derived.
+
+**Tokenization**
+
+Tokenization is the process of breaking down text into individual tokens. This is typically done using a tokenization algorithm, which takes the input text and splits it into tokens based on certain criteria, such as word"
+TC2,Summarisation,expanded,local Ollama,llama3.2:1b,baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878,64,115,48,1.056,False,0.5,0.0,4.605e-05,"However, I don't see any text provided. Could you please share the text you'd like me to summarize, and I'll do my best to provide a clear and concise summary in bullets, taking into account the context window limitations?"
+TC2,Summarisation,expanded,local Ollama,llama3.2:1b,baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878,128,115,48,0.969,False,0.5,0.0,4.605e-05,"However, I don't see any text provided. Could you please share the text you'd like me to summarize, and I'll do my best to provide a clear and concise summary in bullets, taking into account the context window limitations?"
+TC3,Code,expanded,local Ollama,llama3.2:1b,baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878,64,83,64,1.313,True,1.0,0.0,5.085e-05,"Here's a Python function that counts the number of words in a given string. I've included comments to explain each line of code.
+
+```python
+# Import the built-in string module, which provides a variety of useful functions
+# that can be used to manipulate strings.
+import string
+
+# Define a function called `"
+TC3,Code,expanded,local Ollama,llama3.2:1b,baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878,128,83,128,2.458,True,1.0,0.0,8.925e-05,"Here's a Python function that counts the number of words in a given string. This function uses the `split()` method to divide the string into a list of words and then returns the length of this list, which represents the number of words in the string.
+
+```python
+# Define a function called 'count_words' that takes a string as input
+def count_words(input_string):
+    """"""
+    This function counts the number of words in a given string.
+
+    Args:
+        input_string (str): The string for which the number of words is to be counted.
+
+    Returns:
+        int: The number of words in the input string"
+TC4,Classification,expanded,local Ollama,llama3.2:1b,baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878,64,87,64,1.337,True,1.0,0.0,5.145e-05,"After carefully reading the review, I would classify the sentiment as negative. Here's a detailed explanation of my reasoning:
+
+The review starts with a negative statement: ""The delivery was late."" This phrase sets a negative tone for the rest of the review. The use of the word ""late"" implies that the delivery was significantly"
+TC4,Classification,expanded,local Ollama,llama3.2:1b,baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878,128,87,128,2.426,True,1.0,0.0,8.985e-05,"After carefully reading the review, I would classify the sentiment as negative. 
+
+My reasoning is as follows:
+
+1. The reviewer starts by stating that the delivery was late, which is a negative aspect of the experience. The use of the word ""late"" implies that the expected delivery time was not met, which is a common reason for dissatisfaction.
+2. The reviewer also mentions that the box was damaged, which is another negative aspect of the experience. The use of the word ""damaged"" implies that the box was not in the expected condition, which is a significant issue.
+3. The reviewer's tone is also critical and disappointed,"
+TC5,Extraction,expanded,local Ollama,llama3.2:1b,baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878,64,95,41,0.91,False,1.0,0.0,3.885e-05,"I can provide the information in a valid JSON format. Here's the extracted data:
+
+```json
+{
+  ""name"": ""Priya Sharma"",
+  ""city"": ""Pune""
+}
+```"
+TC5,Extraction,expanded,local Ollama,llama3.2:1b,baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878,128,95,41,0.834,False,1.0,0.0,3.885e-05,"I can provide the information in a valid JSON format. Here's the extracted data:
+
+```json
+{
+  ""name"": ""Priya Sharma"",
+  ""city"": ""Pune""
+}
+```"

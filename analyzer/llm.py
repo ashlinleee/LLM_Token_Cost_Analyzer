@@ -20,7 +20,8 @@ class ContextOverflowError(Exception):
 
 def _mock_generate(prompt: str, max_tokens: int):
     """Deterministic stand-in: answer length grows with prompt length, latency ~ tokens."""
-    in_tok = count_tokens(prompt)
+    model_name = "local-mock"
+    in_tok = count_tokens(prompt, model_name)
     words = [w.strip(".,:;?!()") for w in prompt.split() if len(w) > 3]
     seen, key = set(), []
     for w in words:
@@ -30,11 +31,11 @@ def _mock_generate(prompt: str, max_tokens: int):
             key.append(w)
     desired = min(60 + in_tok // 2, 900)  # verbose prompts -> verbose answers
     body = "Mock answer covering: " + ", ".join(key) + ". "
-    while count_tokens(body) < desired:
+    while count_tokens(body, model_name) < desired:
         body += "This elaborates on " + ", ".join(key[:8]) + ". "
-    full_tok = count_tokens(body)
-    text = truncate_to_tokens(body, max_tokens)
-    out_tok = count_tokens(text)
+    full_tok = count_tokens(body, model_name)
+    text = truncate_to_tokens(body, max_tokens, model_name)
+    out_tok = count_tokens(text, model_name)
     time.sleep(0.0004 * in_tok + 0.004 * out_tok)  # simulated prefill + decode
     return text, in_tok, out_tok, full_tok > max_tokens
 
@@ -48,8 +49,8 @@ def _ollama_generate(prompt: str, max_tokens: int):
                                  {"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=120) as r:
         d = json.loads(r.read())
-    out_tok = d.get("eval_count", count_tokens(d.get("response", "")))
-    return (d.get("response", ""), d.get("prompt_eval_count", count_tokens(prompt)),
+    out_tok = d.get("eval_count", count_tokens(d.get("response", ""), OLLAMA_MODEL))
+    return (d.get("response", ""), d.get("prompt_eval_count", count_tokens(prompt, OLLAMA_MODEL)),
             out_tok, d.get("done_reason") == "length")
 
 
@@ -63,7 +64,8 @@ def ollama_available() -> bool:
 
 def generate(prompt: str, max_tokens: int, context_window: int, backend: str = "mock") -> dict:
     """Run one call. Raises ContextOverflowError before calling if input+output won't fit."""
-    in_est = count_tokens(prompt)
+    model_name = OLLAMA_MODEL if backend == "ollama" else "local-mock"
+    in_est = count_tokens(prompt, model_name)
     if in_est + max_tokens > context_window:
         raise ContextOverflowError(
             f"Input {in_est} + max_output {max_tokens} = {in_est + max_tokens} "

@@ -8,12 +8,13 @@ Prompt ─► Tokenizer (tiktoken) ─► Context check ─┬─► overflow? �
 ```
 
 ### Output labelling
-- **Deterministic (program-verified):** token counts, context %, cost estimates, latency, compression, recommendations.
+- **Program-computed or measured:** token estimates, context and cost calculations, compression, recommendations, provider usage, and observed latency. Latency is measured and varies between calls; it is not deterministic.
 - **LLM / mock generated:** response text only. It is not guaranteed to be correct.
 
 ### Responsible AI
-- **Privacy:** runs fully offline (mock) or on a local model (Ollama). No data leaves the machine. Test data is synthetic.
-- **Security:** no paid APIs; any keys belong in `.env` (git-ignored). Overflowing requests are blocked before being sent.
-- **Bias/fairness:** the tokenizer is English-centric; non-English text uses more tokens per word, so costs differ across languages.
+- **Privacy:** the mock backend runs offline and the default Ollama endpoint is local. Test data is synthetic. If `OLLAMA_URL` is configured to a remote host, prompts are sent to that endpoint; verify its privacy policy before use.
+- **Security:** built-in mock and local backends require no provider credentials. Keep any local configuration private, and review the endpoint before sending prompts. Overflowing requests are blocked before generation.
+- **Bias/fairness:** token use varies by language, model, and tokenizer. Fallback estimates may be less reliable for some languages and scripts, so token counts alone are not a fairness measure.
 - **Transparency:** prices are illustrative and labelled; the quality score is a keyword proxy, not human judgement.
 - **Human oversight:** recommendations are suggestions — a human decides whether to apply them.
+- **Context estimate:** the dashboard's selected price/context model can differ from the active inference backend. The application enforces the active backend's context window again before sending a prompt.

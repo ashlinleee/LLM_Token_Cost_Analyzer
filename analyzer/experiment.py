@@ -33,7 +33,7 @@ def run(model_name="local-mock", backend="mock", output_limits=(64, 256), price_
         for vname, prompt in variants.items():
             for lim in output_limits:
                 row = {"case": c["id"], "category": c["category"], "variant": vname,
-                       "max_tokens": lim, "prompt_tokens_est": count_tokens(prompt)}
+                       "max_tokens": lim, "prompt_tokens_est": count_tokens(prompt, model_name)}
                 try:
                     r = generate(prompt, lim, m["context_window"], backend)
                     row.update(input_tokens=r["input_tokens"], output_tokens=r["output_tokens"],

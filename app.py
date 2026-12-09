@@ -29,13 +29,13 @@ if not OLLAMA_UP:
                        "`ollama pull llama3.2:1b`, then reload. Using mock fallback.")
 run_model = "llama3.2:1b (Ollama)" if backend == "ollama" else "local-mock"
 price_model = st.sidebar.selectbox("Price / context as model", list(MODELS), index=2)
-st.sidebar.caption(f"Tokenizer: **{tokenizer_name()}**")
+st.sidebar.caption(f"Tokenizer for {price_model}: **{tokenizer_name(price_model)}**")
 st.sidebar.caption(f"Runs on: **{run_model}** (window {MODELS[run_model]['context_window']:,})")
 st.sidebar.info("Prices are illustrative reference values — verify on provider pages before relying on them.")
 
 st.title("🧮 LLM Token, Context Window & Cost Analyzer")
-st.caption("🟦 Computed deterministically: tokens, cost, context %, latency, compression. "
-           "🟧 LLM/mock generated: response text only.")
+st.caption("🟦 Program-computed estimates and measured metrics: tokens, cost, context %, "
+           "compression, latency. 🟧 LLM/mock generated: response text only.")
 
 tab1, tab2, tab3 = st.tabs(["Analyze a prompt", "Experiments", "About & Responsible AI"])
 
@@ -50,7 +50,7 @@ with tab1:
     if prompt:
         pm = MODELS[price_model]
         comp = compress(prompt)
-        t_in, t_comp = count_tokens(prompt), count_tokens(comp)
+        t_in, t_comp = count_tokens(prompt, price_model), count_tokens(comp, price_model)
         saved = 100 * (t_in - t_comp) / t_in if t_in else 0
         ctx = context_check(pm, t_in, max_out)
 
